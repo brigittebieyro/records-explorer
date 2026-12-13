@@ -47,7 +47,7 @@ const makeMeet = (overrides: object = {}): LocalMeet =>
     geolocation: { lat: 38.5, lng: -121.5 },
     telephone: '',
     email: '',
-    info: '',
+    info: [{ title: 'Meet Type', value: 'Local (WSO) Meet' }],
     actions: [],
     img_url: '',
     ...overrides,
@@ -184,6 +184,27 @@ describe('LocalMeets (user-based)', () => {
       const list = await waitForMeetList();
       expect(within(list).getByText('Inside Meet')).toBeInTheDocument();
       expect(screen.queryByText('Outside Meet')).toBeNull();
+    });
+
+    test('lists only meets whose Meet Type is Local (WSO) Meet', async () => {
+      mockFetchResponses({
+        meets: [
+          makeMeet({ id: '1', name: 'Local Meet' }),
+          makeMeet({
+            id: '2',
+            name: 'National Meet',
+            info: [{ title: 'Meet Type', value: 'National Event' }],
+          }),
+          makeMeet({ id: '3', name: 'Untyped Meet', info: [] }),
+        ],
+      });
+
+      renderLocalMeets();
+
+      const list = await waitForMeetList();
+      expect(within(list).getByText('Local Meet')).toBeInTheDocument();
+      expect(screen.queryByText('National Meet')).toBeNull();
+      expect(screen.queryByText('Untyped Meet')).toBeNull();
     });
 
     test('sends the meet search window as multipart form data', async () => {

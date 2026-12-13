@@ -17,6 +17,13 @@ import { handleError, isWithinWSOBoundary } from '../Utils/Utils';
 import { LocalMeet, MeetResult } from '../Utils/types';
 import LocalMeetResultsByWeightClass from './LocalMeetResultsByWeightClass';
 
+const LOCAL_MEET_TYPE = 'Local (WSO) Meet';
+
+// Prevent national/international events that happen to be within the WSO's geographic bounds from showing up.
+const isLocalWSOMeet = (meet: LocalMeet): boolean =>
+  Array.isArray(meet.info) &&
+  meet.info.some((item) => item?.title === 'Meet Type' && item.value === LOCAL_MEET_TYPE);
+
 function LocalMeets() {
   if (localMeetStartDate === undefined) {
     return (
@@ -71,6 +78,7 @@ function LocalMeetsPage({ startDate }: { startDate: string }) {
         .flatMap((data): LocalMeet[] => data.data ?? [])
         .forEach((meet) => meetsById.set(meet.id, meet));
       const localMeets = Array.from(meetsById.values())
+        .filter(isLocalWSOMeet)
         // With no boundary, every meet in the regions is listed, including ones with no geolocation.
         .filter(
           (meet: LocalMeet) =>

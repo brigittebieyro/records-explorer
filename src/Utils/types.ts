@@ -106,6 +106,11 @@ export interface LocalMeetGeolocation {
   lng: number;
 }
 
+export interface LocalMeetInfoItem {
+  title: string;
+  value: string;
+}
+
 export interface LocalMeet {
   id: string;
   is_event: boolean;
@@ -116,7 +121,7 @@ export interface LocalMeet {
   geolocation: LocalMeetGeolocation | null;
   telephone: string;
   email: string;
-  info: string;
+  info: LocalMeetInfoItem[];
   actions: unknown;
   img_url: string;
 }

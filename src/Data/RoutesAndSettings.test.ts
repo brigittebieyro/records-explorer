@@ -227,7 +227,7 @@ describe('RoutesAndSettings (user-based)', () => {
       expect(findInvalidConfigFields(configWithoutAdaptive, configSchema)).toEqual([]);
     });
 
-    test('with no adaptive settings, the menu item and script are unavailable and every setting is listed as missing', () => {
+    test('with no adaptive settings, the menu item and script are unavailable', () => {
       const settings = loadWithConfig(configWithoutAdaptive);
       expect(settings.adaptiveAllRecordsSheetName).toBeUndefined();
       expect(settings.adaptiveCategories).toEqual([]);
@@ -237,29 +237,18 @@ describe('RoutesAndSettings (user-based)', () => {
       expect(settings.adaptiveOptInFormUrl).toBeUndefined();
       expect(settings.showAdaptiveRecordsInMenu).toBe(false);
       expect(settings.adaptiveRecordsScriptAvailable).toBe(false);
-      expect(settings.missingAdaptiveConfigs).toEqual([
-        'adaptiveAllRecordsSheetName',
-        'adaptiveLiftersListSheetName',
-        'adaptiveLiftersListSheetId',
-        'adaptiveOptInFormUrl',
-      ]);
     });
 
-    test('only the settings left out or blank are listed as missing', () => {
+    test('a blank adaptive setting counts as left out', () => {
       const settings = loadWithConfig({
         ...configWithoutAdaptive,
         adaptiveAllRecordsSheetName: 'All',
         adaptiveLiftersListSheetId: 'id',
         adaptiveLiftersListSheetName: '  ',
       });
-      expect(settings.missingAdaptiveConfigs).toEqual([
-        'adaptiveLiftersListSheetName',
-        'adaptiveOptInFormUrl',
-      ]);
-    });
-
-    test('the test config is missing no adaptive settings', () => {
-      expect(loadWithConfig(wsoConfig).missingAdaptiveConfigs).toEqual([]);
+      expect(settings.adaptiveAllRecordsSheetName).toBe('All');
+      expect(settings.adaptiveLiftersListSheetId).toBe('id');
+      expect(settings.adaptiveLiftersListSheetName).toBeUndefined();
     });
 
     test('only the categories with a tab are listed, in category order, and a blank tab counts as none', () => {

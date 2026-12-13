@@ -10,7 +10,6 @@ import {
   adaptiveOptInFormUrl,
   currentRecordsSheetId,
   getSheetRoute,
-  missingAdaptiveConfigs,
 } from '../Data/RoutesAndSettings';
 import { AllCurrentRecordsEntry } from '../Utils/types';
 
@@ -113,15 +112,7 @@ function AdaptiveRecords() {
     return activeRows?.length ? buildAllCurrentRecords(activeRows) : [];
   }, [activeRows]);
 
-  // The missing settings are listed below the summary only while no category is applied.
-  const preamble = (
-    <>
-      {adaptiveDescription()}
-      {!activeCategory && missingAdaptiveConfigs.length > 0 && (
-        <p>Adaptive configs are missing: {missingAdaptiveConfigs.join(', ')}</p>
-      )}
-    </>
-  );
+  const preamble = adaptiveDescription();
 
   return (
     <div className="App">

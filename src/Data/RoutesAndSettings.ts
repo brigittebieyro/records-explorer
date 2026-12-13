@@ -42,6 +42,7 @@ export const configSchema: ConfigSchema = {
   'priorRecordsSheetNames?': 'string[]',
   standardKey: 'string',
   'adaptiveAllRecordsSheetName?': 'string',
+  'adaptiveAllCertificateDisplayKey?': 'string',
   'adaptiveCategoryRecordsSheetNames?': {
     'physical?': 'string',
     'hearing?': 'string',
@@ -304,6 +305,7 @@ export const priorRecordsSheetNames: string[] =
 type AdaptiveCategoryKey = 'physical' | 'hearing' | 'vision' | 'cognitive';
 interface AdaptiveConfig {
   adaptiveAllRecordsSheetName?: string;
+  adaptiveAllCertificateDisplayKey?: string;
   adaptiveCategoryRecordsSheetNames?: Partial<Record<AdaptiveCategoryKey, string>>;
   adaptiveLiftersListSheetId?: string;
   adaptiveLiftersListSheetName?: string;
@@ -391,18 +393,6 @@ export const adptiveCategoryRecordsSheetNames: string[] = adaptiveCategories.map
 export const showAdaptiveRecordsInMenu: boolean =
   _adaptiveConfig.showAdaptiveRecordsInMenu ?? false;
 /**
- * The adaptive settings, by config name, that are left out or blank, in this order. Listed on the
- * Adaptive Records page below its summary.
- */
-export const missingAdaptiveConfigs: string[] = Object.entries({
-  adaptiveAllRecordsSheetName,
-  adaptiveLiftersListSheetName,
-  adaptiveLiftersListSheetId,
-  adaptiveOptInFormUrl,
-})
-  .filter(([, value]) => value === undefined)
-  .map(([name]) => name);
-/**
  * Whether the Scripts page offers the adaptive records script. It needs the roster sheet and at
  * least one adaptive records tab to compare against.
  */
@@ -411,9 +401,11 @@ export const adaptiveRecordsScriptAvailable: boolean =
   adaptiveLiftersListSheetName !== undefined &&
   (adaptiveAllRecordsSheetName !== undefined || adaptiveCategories.length > 0);
 
-// The combined Adaptive_All tab is not one of the four categories, so it has no entry above
-// to draw from and needs its own certificate wording.
-export const adaptiveAllCertificateDisplayKey = 'Adaptive (Overall)';
+// The combined adaptiveAllRecordsSheetName tab is not one of the four categories, so it has no
+// entry above to draw from and needs its own certificate wording. 'Adaptive (Overall)' when the
+// config leaves it out or blank.
+export const adaptiveAllCertificateDisplayKey: string =
+  _configured(_adaptiveConfig.adaptiveAllCertificateDisplayKey) ?? 'Adaptive (Overall)';
 
 // ----------------------------------------------------------------------------------------------------------------
 // External Links

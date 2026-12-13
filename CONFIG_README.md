@@ -68,6 +68,7 @@ all of the adaptive records settings.
 | `priorRecordsSheetNames` | list of strings | **no** | [Records Google Sheet](#records-google-sheet) |
 | `standardKey` | string | yes | [Records Google Sheet](#records-google-sheet) |
 | `adaptiveAllRecordsSheetName` | string | **no** | [Adaptive records](#adaptive-records) |
+| `adaptiveAllCertificateDisplayKey` | string | **no** | [Adaptive records](#adaptive-records) |
 | `adaptiveCategoryRecordsSheetNames` | object of up to 4 strings | **no** | [Adaptive records](#adaptive-records) |
 | `adaptiveLiftersListSheetId` | string | **no** | [Adaptive records](#adaptive-records) |
 | `adaptiveLiftersListSheetName` | string | **no** | [Adaptive records](#adaptive-records) |
@@ -228,8 +229,6 @@ Adaptive records are optional. Every setting in this section can be left out, an
 | `showAdaptiveRecordsInMenu` set to `true` | The Adaptive WSO Records menu item. |
 | Both `adaptiveLiftersListSheetId` and `adaptiveLiftersListSheetName`, plus `adaptiveAllRecordsSheetName` or at least one category tab | The "Fetch Adaptive Record Updates" script on `/scripts`. |
 
-When any of `adaptiveAllRecordsSheetName`, `adaptiveLiftersListSheetName`, `adaptiveLiftersListSheetId` or `adaptiveOptInFormUrl` is left out, the Adaptive Records page lists them below its summary: "Adaptive configs are missing: …".
-
 ### `adaptiveLiftersListSheetId` (string, optional)
 The id of the spreadsheet that holds your adaptive athletes and their categories. It's taken from the URL the same way as [`currentRecordsSheetId`](#currentrecordssheetid-string), and can be the same spreadsheet or a different one.
 
@@ -248,6 +247,13 @@ The tab, in the [current records spreadsheet](#currentrecordssheetid-string), th
 
 ```json
 "adaptiveAllRecordsSheetName": "Adaptive_All"
+```
+
+### `adaptiveAllCertificateDisplayKey` (string, optional)
+How the combined records read mid-sentence on a printed certificate, and in the adaptive records script's summary. Used only with `adaptiveAllRecordsSheetName`. When it's left out, it's `Adaptive (Overall)`.
+
+```json
+"adaptiveAllCertificateDisplayKey": "Adaptive (Overall)"
 ```
 
 ### `adaptiveCategoryRecordsSheetNames` (object of up to 4 strings, optional)

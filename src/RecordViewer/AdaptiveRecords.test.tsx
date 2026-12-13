@@ -10,7 +10,6 @@ jest.mock('react-spinners', () => ({
 // undefined means "as configured"; null stands for a setting the config leaves out.
 let mockOptInFormUrl: string | null | undefined;
 let mockAllRecordsSheetName: string | null | undefined;
-let mockMissingAdaptiveConfigs: string[] | undefined;
 let mockAdaptiveCategories: unknown[] | undefined;
 jest.mock('../Data/RoutesAndSettings', () => {
   const actual = jest.requireActual('../Data/RoutesAndSettings');
@@ -23,9 +22,6 @@ jest.mock('../Data/RoutesAndSettings', () => {
     },
     get adaptiveAllRecordsSheetName() {
       return configured(mockAllRecordsSheetName, actual.adaptiveAllRecordsSheetName);
-    },
-    get missingAdaptiveConfigs() {
-      return mockMissingAdaptiveConfigs ?? actual.missingAdaptiveConfigs;
     },
     get adaptiveCategories() {
       return mockAdaptiveCategories ?? actual.adaptiveCategories;
@@ -125,7 +121,6 @@ describe('AdaptiveRecords (user-based)', () => {
     jest.clearAllMocks();
     mockOptInFormUrl = undefined;
     mockAllRecordsSheetName = undefined;
-    mockMissingAdaptiveConfigs = undefined;
     mockAdaptiveCategories = undefined;
   });
 
@@ -375,39 +370,14 @@ describe('AdaptiveRecords (user-based)', () => {
     expect(screen.getByText(/Keeping track of local adaptive athletes/)).toBeInTheDocument();
   });
 
-  test('lists missing adaptive settings below the preamble', async () => {
-    mockMissingAdaptiveConfigs = ['adaptiveAllRecordsSheetName', 'adaptiveOptInFormUrl'];
-    mockSheets({});
+  test('says nothing about optional settings the config leaves out', async () => {
+    mockOptInFormUrl = null;
+    mockAllRecordsSheetName = null;
+    mockAdaptiveCategories = [];
 
     render(<AdaptiveRecords />);
 
-    expect(await landing()).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        'Adaptive configs are missing: adaptiveAllRecordsSheetName, adaptiveOptInFormUrl'
-      )
-    ).toBeInTheDocument();
-  });
-
-  test('says nothing about missing settings when every one is configured', async () => {
-    mockMissingAdaptiveConfigs = [];
-    mockSheets({ Adaptive_All: withRecord('Jane Smith') });
-
-    render(<AdaptiveRecords />);
-
-    expect(await landing()).toBeInTheDocument();
-    expect(screen.queryByText(/Adaptive configs are missing/)).toBeNull();
-  });
-
-  test('the missing settings message is not shown once a category is applied', async () => {
-    mockMissingAdaptiveConfigs = ['adaptiveOptInFormUrl'];
-    mockSheets({ Adaptive_Vision: withRecord('Jane V. Smith') });
-
-    render(<AdaptiveRecords />);
-    await landing();
-    await chooseCategory('Visual Impairment');
-
-    await screen.findByText('Jane V. Smith');
-    expect(screen.queryByText(/Adaptive configs are missing/)).toBeNull();
+    expect(await screen.findByText(/Keeping track of local adaptive athletes/)).toBeInTheDocument();
+    expect(screen.queryByText(/missing/i)).toBeNull();
   });
 });

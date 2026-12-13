@@ -2,6 +2,7 @@ import { ComponentType } from 'react';
 import { adaptiveRecordsScriptAvailable } from './RoutesAndSettings';
 import { runAdaptiveRecords } from '../RunnableScripts/adaptiveRecords';
 import { runAnalyzeRecords } from '../RunnableScripts/analyzeRecords';
+import HistoricRecordsForm from '../Scripts/components/HistoricRecordsForm';
 import ParticipationLevelsForm from '../Scripts/components/ParticipationLevelsForm';
 import PastRecordCertificateForm from '../Scripts/components/PastRecordCertificateForm';
 
@@ -53,5 +54,11 @@ export const scripts: Script[] = [
     Form: ParticipationLevelsForm,
     description:
       'Counts how many athletes in the WSO have competed in each potential medal category over a period of month, and downloads a stats a CSV. Choose the number of months to investigate.',
+  },
+  {
+    name: 'Gather Historic Records',
+    Form: HistoricRecordsForm,
+    description:
+      "Finds the WSO's best snatch, clean & jerk and total for every age group and weight class in a historic weight class set, searching only within that set's own dates, and downloads them as a CSV. Nothing is compared against current records, and a category nobody lifted in is left blank. Choose the set by the year it began. This checks every combination and will take several minutes.",
   },
 ];

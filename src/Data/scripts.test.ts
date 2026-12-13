@@ -24,4 +24,9 @@ describe('scripts', () => {
     expect(names).not.toContain('Fetch Adaptive Record Updates');
     expect(names).toContain('Fetch Record Updates');
   });
+
+  test('lists the historic records script', () => {
+    const names = loadScripts(false).scripts.map((script) => script.name);
+    expect(names).toContain('Gather Historic Records');
+  });
 });

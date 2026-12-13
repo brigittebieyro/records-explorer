@@ -3,7 +3,7 @@
 Every WSO-specific setting lives in one file: [`src/Data/wsoConfig.json`](src/Data/wsoConfig.json). To run this app for your own WSO, edit that file. You shouldn't need to change any code for it.
 
 - The web app reads the file through [`src/Data/RoutesAndSettings.ts`](src/Data/RoutesAndSettings.ts), which also holds the USAW platform settings that are the same for every WSO.
-- The scripts in `scripts/` read the JSON file directly.
+- The `update-password` script (`scripts/update-password.js`) reads the JSON file directly.
 - API credentials do **not** go in this file. They go in `.env.local` (see the [README](README.md#7-set-your-api-credentials)).
 
 Starting from scratch? `npm run setup-application` asks for each required setting and writes this file for you (see the [README](README.md#setting-up-with-npm-run-setup-application)). This will give you the basics needed for the app to work. You can always add optional items later.
@@ -20,7 +20,7 @@ Things the check does **not** catch:
 
 - **Misspelled field names.** Fields the schema doesn't list are ignored. A misspelled required field shows up as missing, but a misspelled optional field (for example `wsoBounday`) is silently ignored.
 - **Wrong values of the right type.** The check only looks at shape. A wrong sheet id or a time zone name that doesn't exist will pass, and fail later when it's used.
-- **Script runs.** The scripts in `scripts/` don't run this check.
+- **`update-password` runs.** `scripts/update-password.js` doesn't run this check.
 
 JSON doesn't allow comments or trailing commas.
 

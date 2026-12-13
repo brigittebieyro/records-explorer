@@ -98,16 +98,17 @@ function parseCurrentRecords(sheetData: string[][]): Record<string, CurrentRecor
   return records;
 }
 
-async function fetchTopAthletes(
+export async function fetchTopAthletes(
   weightClass: WeightClass,
   ageGroup: AgeGroup,
-  dateRangeStart: string
+  dateRangeStart: string,
+  dateRangeEnd: string = endDate
 ): Promise<LifterRankingData[]> {
   const body = JSON.stringify({
     columns: [],
     filters: {
       date_range_start: dateRangeStart,
-      date_range_end: endDate,
+      date_range_end: dateRangeEnd,
       weight_class: weightClass.sport80Id,
       wso: wsoId,
       minimum_lifter_age: ageGroup.minimum_lifter_age,
@@ -124,7 +125,7 @@ async function fetchTopAthletes(
   }
 }
 
-async function fetchAthleteLifts(
+export async function fetchAthleteLifts(
   lifterId: string,
   dateRangeStart: string,
   dateRangeEnd: string
@@ -154,13 +155,13 @@ interface BestLift {
   club: string;
 }
 
-interface BestLifts {
+export interface BestLifts {
   snatch: BestLift | null;
   'clean & jerk': BestLift | null;
   total: BestLift | null;
 }
 
-function extractBestLifts(
+export function extractBestLifts(
   athleteData: MeetRecord[],
   weightClass: WeightClass,
   ageGroup: AgeGroup,

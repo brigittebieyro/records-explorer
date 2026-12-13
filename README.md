@@ -59,23 +59,21 @@ Platforms that do **not** work: GitHub Pages, or any other CDN-only host.
 
 ## Generating a List of Newly Broken Records
 
-The `analyze-records` script scans all weight class / age group combinations, compares the current top athletes' best lifts against recognized records, and outputs a CSV of lifts that would set new records.
+The Scripts page's **Fetch Record Updates** scans all weight class / age group combinations, compares the current top athletes' best lifts against recognized records, and downloads a CSV of lifts that would set new records.
 
 ### Running the script
 
-```bash
-npm run analyze-records
-```
+Start the app, open the Scripts page, enter the scripts password, choose **Fetch Record Updates** and press **Run**.
 
 The script will:
 1. Fetch the current records database from the configured Google Sheet
 2. Query the USAW Sport80 API for the top athletes in every weight class / age group combination (up to ~198 pairs)
 3. Compare each athlete's best snatch, clean & jerk, and total against the existing record
-4. Write results to `record-breaking-analysis.csv` in the project root
+4. Download the results as `record-breaking-analysis.csv`
 
 ### Output format
 
-The generated CSV (`record-breaking-analysis.csv`) uses the records sheet's own columns, in sheet order from `ageGroup` onward, so rows paste straight into the sheet starting at its `ageGroup` column. The record being replaced follows, then the readable weight class name:
+The downloaded CSV (`record-breaking-analysis.csv`) uses the records sheet's own columns, in sheet order from `ageGroup` onward, so rows paste straight into the sheet starting at its `ageGroup` column. The record being replaced follows, then the readable weight class name:
 
 | Column | Description |
 |--------|-------------|
@@ -93,11 +91,12 @@ The generated CSV (`record-breaking-analysis.csv`) uses the records sheet's own 
 | Previous Holder | Name of the current record holder |
 | Weight Class | The class as people read it, e.g. `Women's 77kg` |
 
-The Scripts page's **Fetch Record Updates** downloads the same layout. **Fetch Adaptive Record Updates** writes one table per adaptive category, each headed by the category's tab name, with the lifter's `Bodyweight` and `USAW Number` between `clubName` and the previous-record columns, and `Weight Class` last. `npm run gather-history-records` writes `historic-records.csv` with `startDate` and `endDate` first (the dates of the weight-class set each row was found in), then `ageGroup` through `clubName` and `Weight Class`. It has no previous-record columns, since it doesn't compare against current records.
+**Fetch Adaptive Record Updates** writes one table per adaptive category, each headed by the category's tab name, with the lifter's `Bodyweight` and `USAW Number` between `clubName` and the previous-record columns, and `Weight Class` last. **Gather Historic Records** takes a historic weight class set (1998, 2018 or 2025) and downloads `historic-records-<year>.csv`: the best lift in every age group / weight class of that set, searched within the set's own dates. It has `startDate` and `endDate` first (the dates of the weight-class set each row was found in), then `ageGroup` through `clubName` and `Weight Class`. It has no previous-record columns, since it doesn't compare against current records.
 
 ### Requirements
 
 - An active internet connection (the script calls both the USAW API and Google Sheets)
+- The app's server must be running, since requests go through its proxy
 - The API credentials in `.env.local` must be valid (see [Configuring for your WSO](#configuring-for-your-wso) below)
 
 ### Performance
@@ -106,7 +105,7 @@ The script rate-limits its requests to be respectful to the upstream APIs. A ful
 
 ### Customization
 
-To adjust what gets analyzed, edit `scripts/analyze-records.js`:
+To adjust what gets analyzed, edit `src/RunnableScripts/analyzeRecords.ts`:
 - Change the number of top athletes checked per combination (default: 5) in the `fetchTopAthletes` call
 - Modify which age groups or weight classes are included
 
@@ -132,6 +131,8 @@ Other optional configs aren't asked for, this is just to get you off the ground.
 ## Configuring for your WSO
 
 The app is designed to be adapted for any USAW WSO. To set it up from scratch, [`npm run setup-application`](#setting-up-with-npm-run-setup-application) writes the config for you. All WSO-specific settings live in one file: [`src/Data/wsoConfig.json`](src/Data/wsoConfig.json). [`src/Data/RoutesAndSettings.ts`](src/Data/RoutesAndSettings.ts) re-exports these values to the rest of the app (with a comment on each), and holds the USAW platform settings, which are the same for every WSO and should not need to change. The node scripts in `scripts/` read the same JSON file.
+
+The `update-password` script reads and writes the same JSON file directly.
 
 The app checks the file against `configSchema` in `RoutesAndSettings.ts` when it loads: a missing required field, or a field of the wrong type, fails with an error naming it. Fields marked optional (`'name?'`) may be left out, and fields the schema doesn't list are ignored. When you add a setting, add it to the schema too.
 

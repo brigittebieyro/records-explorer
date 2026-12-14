@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 
 /**
- * Interactive first-time setup: asks for each required setting one at a time, the records
+ * Interactive first-time setup: asks which WSO you represent (filled in from
+ * src/Data/wsoDefaults.json), each remaining required setting one at a time, the records
  * spreadsheet, and whether to track adaptive records, and writes src/Data/wsoConfig.json.
  *
  * The config file is written only at the very end; quitting early makes no changes.
@@ -17,11 +18,12 @@ const {
   buildConfig,
   checks,
   isoDateOneYearAgo,
-  parseList,
+  wsoSettingsFrom,
 } = require('./lib/setupConfig');
 
 const projectRoot = path.join(__dirname, '..');
 const configPath = path.join(projectRoot, 'src', 'Data', 'wsoConfig.json');
+const wsoDefaults = require(path.join(projectRoot, 'src', 'Data', 'wsoDefaults.json'));
 const relative = (file) => path.relative(process.cwd(), file) || file;
 
 const DEFAULT_STANDARD_KEY = 'STANDARD';
@@ -45,35 +47,13 @@ async function askRequiredValues() {
   console.log(
     'Each question has an example. CONFIG_README.md explains every setting in more detail.\n'
   );
-  const answers = {};
-  answers.wsoId = Number(
-    await prompter.ask(
-      "Your WSO's id number in Sport80, the system behind the USAW rankings (for example 21)",
-      { validate: checks.integer }
-    )
+  const chosen = await prompter.askChoice(
+    'Which USAW WSO do you represent?',
+    wsoDefaults.map((wso) => wso.wsoName)
   );
-  answers.wsoOfficialName = await prompter.ask(
-    "Your WSO's name, spelled exactly as Sport80 spells it (for example California North Central)",
-    { validate: checks.required }
-  );
-  answers.wsoRegions = parseList(
-    await prompter.ask(
-      "Your state's Sport80 region id, or several separated by commas (for example 66)",
-      { validate: checks.list }
-    )
-  );
-  answers.wsoStateNames = parseList(
-    await prompter.ask(
-      'Your state, or several separated by commas, written out in full (for example California)',
-      { validate: checks.list }
-    )
-  );
+  const answers = wsoSettingsFrom(wsoDefaults[chosen]);
   answers.includeClubNameOnCertificate = await prompter.askYesNo(
     "Print the record holder's club on certificates?"
-  );
-  answers.wsoInfoUSAWUrl = await prompter.ask(
-    "Your WSO's page on the USA Weightlifting website (starts with https://)",
-    { validate: checks.webUrl }
   );
   answers.maintainerName = await prompter.ask(
     'The name of the person to contact about the site (shown publicly)',

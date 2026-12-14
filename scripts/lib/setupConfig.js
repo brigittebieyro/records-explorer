@@ -26,6 +26,7 @@ const CONFIG_KEY_ORDER = [
   'wsoInfoUSAWUrl',
   'maintainerEmail',
   'maintainerName',
+  'wsoBoundary',
   'scriptsPassword',
 ];
 
@@ -88,6 +89,22 @@ function isoDateOneYearAgo(today = new Date()) {
 }
 
 /**
+ * The config settings that come from one src/Data/wsoDefaults.json entry. Region ids are written
+ * as strings, as configSchema expects. wsoBoundary is included only when the entry has one.
+ */
+function wsoSettingsFrom(entry) {
+  const settings = {
+    wsoId: entry.id,
+    wsoOfficialName: entry.wsoName,
+    wsoRegions: entry.stateIds.map(String),
+    wsoStateNames: [...entry.stateNames],
+    wsoInfoUSAWUrl: entry.wsoInfoUSAWUrl,
+  };
+  if (entry.wsoBoundary) settings.wsoBoundary = { ...entry.wsoBoundary };
+  return settings;
+}
+
+/**
  * The config file's contents: the required fields, in schema order, plus
  * showAdaptiveRecordsInMenu when `trackAdaptiveRecords` is true.
  *
@@ -111,4 +128,5 @@ module.exports = {
   checks,
   buildConfig,
   isoDateOneYearAgo,
+  wsoSettingsFrom,
 };

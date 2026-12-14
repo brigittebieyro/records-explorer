@@ -74,7 +74,21 @@ function createPrompter(onCancel) {
     return /^y/i.test(answer);
   }
 
-  return { ask, askYesNo, close: () => rl.close() };
+  /** Lists `labels` numbered from 1 and asks until one is picked. Returns the picked index. */
+  async function askChoice(question, labels) {
+    console.log(`${question}\n`);
+    labels.forEach((label, index) => console.log(`  ${String(index + 1).padStart(2)}. ${label}`));
+    console.log('');
+    const answer = await ask('Enter the number', {
+      validate: (value) =>
+        /^\d+$/.test(value) && Number(value) >= 1 && Number(value) <= labels.length
+          ? undefined
+          : `Please enter a number from 1 to ${labels.length}.`,
+    });
+    return Number(answer) - 1;
+  }
+
+  return { ask, askYesNo, askChoice, close: () => rl.close() };
 }
 
 module.exports = { promptHidden, createPrompter };

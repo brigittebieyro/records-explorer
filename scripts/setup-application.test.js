@@ -1,9 +1,15 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const { REQUIRED_KEYS, buildConfig, checks, isoDateOneYearAgo, parseList } = require(
-  './lib/setupConfig'
-);
+const {
+  REQUIRED_KEYS,
+  buildConfig,
+  checks,
+  isoDateOneYearAgo,
+  parseList,
+  wsoSettingsFrom,
+} = require('./lib/setupConfig');
+const wsoDefaults = require('../src/Data/wsoDefaults.json');
 const { hashPassword } = require('./lib/password');
 
 test('answer checks look at shape only', () => {
@@ -78,4 +84,56 @@ test('the password hash is sha256 hex of password---display name', () => {
     hashPassword('x', 'California North Central'),
     '7ae0c121a72922df8d5134e8b81378e68c9df904ba226d21efb47bb368dad7de'
   );
+});
+
+test('every wsoDefaults entry has a name, id, matching state lists, and a USAW page', () => {
+  for (const wso of wsoDefaults) {
+    assert.ok(wso.wsoName, JSON.stringify(wso));
+    assert.ok(Number.isInteger(wso.id), wso.wsoName);
+    assert.ok(wso.stateNames.length > 0, wso.wsoName);
+    assert.equal(wso.stateIds.length, wso.stateNames.length, wso.wsoName);
+    assert.ok(wso.stateIds.every(Number.isInteger), wso.wsoName);
+    assert.equal(checks.webUrl(wso.wsoInfoUSAWUrl), undefined, wso.wsoName);
+    if (wso.wsoBoundary) {
+      assert.ok(wso.wsoBoundary.north > wso.wsoBoundary.south, wso.wsoName);
+      assert.ok(wso.wsoBoundary.east > wso.wsoBoundary.west, wso.wsoName);
+    }
+  }
+});
+
+test('wsoDefaults ids and names are unique, and each state id always has the same name', () => {
+  assert.equal(new Set(wsoDefaults.map((wso) => wso.id)).size, wsoDefaults.length);
+  assert.equal(new Set(wsoDefaults.map((wso) => wso.wsoName)).size, wsoDefaults.length);
+  const nameById = new Map();
+  for (const wso of wsoDefaults) {
+    wso.stateIds.forEach((id, index) => {
+      const name = wso.stateNames[index];
+      if (nameById.has(id)) assert.equal(nameById.get(id), name, `state id ${id}`);
+      nameById.set(id, name);
+    });
+  }
+  const idByName = new Map([...nameById].map(([id, name]) => [name, id]));
+  assert.equal(idByName.size, nameById.size, 'two state ids share a name');
+});
+
+test('wsoSettingsFrom writes region ids as strings and a boundary only when the WSO has one', () => {
+  const norCal = wsoDefaults.find((wso) => wso.id === 21);
+  const settings = wsoSettingsFrom(norCal);
+  assert.equal(settings.wsoId, 21);
+  assert.equal(settings.wsoOfficialName, 'California North Central');
+  assert.deepEqual(settings.wsoRegions, ['66']);
+  assert.deepEqual(settings.wsoStateNames, ['California']);
+  assert.equal(settings.wsoInfoUSAWUrl, norCal.wsoInfoUSAWUrl);
+  assert.deepEqual(settings.wsoBoundary, norCal.wsoBoundary);
+
+  const withBoundary = wsoDefaults.filter((wso) => wsoSettingsFrom(wso).wsoBoundary);
+  assert.deepEqual(withBoundary.map((wso) => wso.id).sort((a, b) => a - b), [9, 21]);
+  assert.ok(!('wsoBoundary' in wsoSettingsFrom(wsoDefaults.find((wso) => wso.id === 4))));
+});
+
+test('wsoBoundary, when given, is written after maintainerName and before scriptsPassword', () => {
+  const config = buildConfig({ ...required, wsoBoundary: { north: 2, south: 1, west: -2, east: -1 } });
+  const keys = Object.keys(config);
+  assert.ok(keys.indexOf('maintainerName') < keys.indexOf('wsoBoundary'));
+  assert.ok(keys.indexOf('wsoBoundary') < keys.indexOf('scriptsPassword'));
 });

@@ -8,6 +8,7 @@ const {
   isoDateOneYearAgo,
   parseList,
   wsoSettingsFrom,
+  adaptiveCategoryTabsFrom,
 } = require('./lib/setupConfig');
 const wsoDefaults = require('../src/Data/wsoDefaults.json');
 const { hashPassword } = require('./lib/password');
@@ -141,4 +142,30 @@ test('wsoBoundary, when given, is written after maintainerName and before script
   const keys = Object.keys(config);
   assert.ok(keys.indexOf('maintainerName') < keys.indexOf('wsoBoundary'));
   assert.ok(keys.indexOf('wsoBoundary') < keys.indexOf('scriptsPassword'));
+});
+
+test('adaptiveCategoryTabsFrom keeps named categories in schema order and drops blank ones', () => {
+  assert.deepEqual(
+    adaptiveCategoryTabsFrom({ cognitive: 'Cog ', physical: 'Phys', hearing: '', vision: '  ' }),
+    { physical: 'Phys', cognitive: 'Cog' }
+  );
+  assert.deepEqual(Object.keys(adaptiveCategoryTabsFrom({ vision: 'V', physical: 'P' })), [
+    'physical',
+    'vision',
+  ]);
+  assert.equal(adaptiveCategoryTabsFrom({ physical: '', hearing: '' }), undefined);
+});
+
+test('adaptive category tabs, when given, are written after standardKey', () => {
+  const tabs = { physical: 'Adaptive_Physical' };
+  const config = buildConfig(
+    { ...required, adaptiveCategoryRecordsSheetNames: tabs },
+    { trackAdaptiveRecords: true }
+  );
+  assert.deepEqual(config.adaptiveCategoryRecordsSheetNames, tabs);
+  const keys = Object.keys(config);
+  assert.ok(keys.indexOf('standardKey') < keys.indexOf('adaptiveCategoryRecordsSheetNames'));
+  assert.ok(
+    keys.indexOf('adaptiveCategoryRecordsSheetNames') < keys.indexOf('showAdaptiveRecordsInMenu')
+  );
 });

@@ -88,6 +88,21 @@ function isoDateOneYearAgo(today = new Date()) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
+/** The adaptiveCategoryRecordsSheetNames keys, in configSchema order. */
+const ADAPTIVE_CATEGORIES = ['physical', 'hearing', 'vision', 'cognitive'];
+
+/**
+ * adaptiveCategoryRecordsSheetNames from a tab name per category. Blank names are left out, and
+ * with no names at all the result is undefined, so the config leaves the field out.
+ */
+function adaptiveCategoryTabsFrom(tabNames) {
+  const entries = ADAPTIVE_CATEGORIES.map((category) => [
+    category,
+    String(tabNames[category] ?? '').trim(),
+  ]).filter(([, name]) => name !== '');
+  return entries.length > 0 ? Object.fromEntries(entries) : undefined;
+}
+
 /**
  * The config settings that come from one src/Data/wsoDefaults.json entry. Region ids are written
  * as strings, as configSchema expects. wsoBoundary is included only when the entry has one.
@@ -130,4 +145,6 @@ module.exports = {
   buildConfig,
   isoDateOneYearAgo,
   wsoSettingsFrom,
+  ADAPTIVE_CATEGORIES,
+  adaptiveCategoryTabsFrom,
 };

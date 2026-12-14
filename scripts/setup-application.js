@@ -3,7 +3,7 @@
 /**
  * Interactive first-time setup: asks which WSO you represent (filled in from
  * src/Data/wsoDefaults.json), each remaining required setting one at a time, the records
- * spreadsheet, and whether to track adaptive records, and writes src/Data/wsoConfig.json.
+ * spreadsheet, whether to track adaptive records (and if so, each category's tab), and writes src/Data/wsoConfig.json.
  *
  * The config file is written only at the very end; quitting early makes no changes.
  *
@@ -15,6 +15,8 @@ const path = require('path');
 const { createPrompter, promptHidden } = require('./lib/prompts');
 const { displayNameOf, hashPassword } = require('./lib/password');
 const {
+  ADAPTIVE_CATEGORIES,
+  adaptiveCategoryTabsFrom,
   buildConfig,
   checks,
   isoDateOneYearAgo,
@@ -90,6 +92,19 @@ async function askTrackAdaptiveRecords() {
   return prompter.askYesNo('Do you want to track adaptive records?');
 }
 
+/** @returns {Promise<object | undefined>} adaptiveCategoryRecordsSheetNames, or undefined for none */
+async function askAdaptiveCategoryTabs() {
+  console.log(
+    '\nFor each adaptive category, the name of the tab in your records spreadsheet that holds ' +
+    "its records. Leave it blank if you don't track that category.\n"
+  );
+  const tabNames = {};
+  for (const category of ADAPTIVE_CATEGORIES) {
+    tabNames[category] = await prompter.ask(`The ${category} adaptive records tab`);
+  }
+  return adaptiveCategoryTabsFrom(tabNames);
+}
+
 async function askPassword(displayName) {
   heading('Scripts page password');
   console.log(
@@ -154,6 +169,10 @@ async function main() {
   });
 
   const trackAdaptiveRecords = await askTrackAdaptiveRecords();
+  if (trackAdaptiveRecords) {
+    const categoryTabs = await askAdaptiveCategoryTabs();
+    if (categoryTabs) required.adaptiveCategoryRecordsSheetNames = categoryTabs;
+  }
 
   prompter.close();
   // The config the setup writes has no wsoDisplayName, so the hash uses wsoOfficialName.

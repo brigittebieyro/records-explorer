@@ -123,7 +123,7 @@ It covers:
 
 1. **Your WSO's details:** pick your WSO from a list, which fills in its Sport80 id and name, states and their Sport80 region ids, time zone, and your USAW page (the two California WSOs also get a map boundary for local meets). Then whether certificates print clubs, and who maintains the site.
 2. **The records spreadsheet id:** A Google sheet's ID is in the url when viewing it in a web browser, it's a long string of letters, numbers, and dashes. You'll be asked for the names of tabs in the sheet, and what you list as the recordholder for standards yet to be broken. Make sure your spreadsheet is visible to "anyone with the link".
-3. **Adaptive records (optional):** Do you want to track adaptive records? Say yes, and the adaptive records page shows in the menu. The adaptive tab names, opt-in form link, and athlete roster spreadsheet are optional settings you can add afterwards (see [CONFIG_README.md](CONFIG_README.md)).
+3. **Adaptive records (optional):** Do you want to track adaptive records? Say yes, and the adaptive records page shows in the menu, and you'll be asked for the tab name of each adaptive category (physical, hearing, vision, cognitive). Leave a category blank if you don't track it. The combined adaptive records tab, opt-in form link, and athlete roster spreadsheet are optional settings you can add afterwards (see [CONFIG_README.md](CONFIG_README.md)).
 4. **Your scripts page password,** you're gonna have to type this twice.  (see [CONFIG_README.md](CONFIG_README.md#scriptspassword-string)).
 
 Other optional configs aren't asked for, this is just to get you off the ground. You can use [CONFIG_README.md](CONFIG_README.md) as a reference on how to use optional configs for more customization.

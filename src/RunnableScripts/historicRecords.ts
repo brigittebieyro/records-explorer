@@ -1,21 +1,57 @@
 import { AgeGroup, WeightClass } from '../Utils/types';
 import { ageGroups } from '../Data/ageGroups';
+import { defaultWeightClasses } from '../Data/defaultWeightClasses';
 import {
+  defaultMensAgeGroups,
+  defaultWomensAgeGroups,
   weightClasses1998,
   weightClasses2018,
   weightClasses2025,
 } from '../Data/historicWeightClasses';
-import { ineligibleAthletes } from '../Data/RoutesAndSettings';
+import {
+  u11WeightClasses,
+  u13WeightClasses,
+  u15WeightClasses,
+  u17WeightClasses,
+} from '../Data/youthWeightClasses';
+import { ineligibleAthletes, toRecordDate } from '../Data/RoutesAndSettings';
 import { csvField } from '../Utils/Utils';
 import { BestLifts, extractBestLifts, fetchAthleteLifts, fetchTopAthletes } from './analyzeRecords';
 
 // ─── Weight class sets ────────────────────────────────────────────────────────
+
+/**
+ * The current classes in the historic sets' shape: each class carries the age groups it applies
+ * to, and the set ends on today's record date, since it has no end of its own yet.
+ */
+const tagCurrentClasses = (
+  weightClasses: WeightClass[],
+  ageGroupsFor: (weightClass: WeightClass) => string[]
+): WeightClass[] => {
+  const end = toRecordDate();
+  return weightClasses.map((weightClass) => ({
+    ...weightClass,
+    end: weightClass.end ?? end,
+    ageGroups: ageGroupsFor(weightClass),
+  }));
+};
+
+export const weightClasses2026: WeightClass[] = [
+  ...tagCurrentClasses(defaultWeightClasses, (weightClass) =>
+    weightClass.gender === 'female' ? defaultWomensAgeGroups : defaultMensAgeGroups
+  ),
+  ...tagCurrentClasses(u11WeightClasses, () => ['U11']),
+  ...tagCurrentClasses(u13WeightClasses, () => ['U13']),
+  ...tagCurrentClasses(u15WeightClasses, () => ['U15']),
+  ...tagCurrentClasses(u17WeightClasses, () => ['U17']),
+];
 
 /** The historic weight class sets the operator can choose from, keyed by the year each began. */
 export const historicWeightClassSets: Record<string, WeightClass[]> = {
   '1998': weightClasses1998,
   '2018': weightClasses2018,
   '2025': weightClasses2025,
+  '2026': weightClasses2026,
 };
 
 export const historicRecordsFileName = (year: string): string => `historic-records-${year}.csv`;

@@ -91,7 +91,7 @@ The downloaded CSV (`record-breaking-analysis.csv`) uses the records sheet's own
 | Previous Holder | Name of the current record holder |
 | Weight Class | The class as people read it, e.g. `Women's 77kg` |
 
-**Fetch Adaptive Record Updates** writes one table per adaptive category, each headed by the category's tab name, with the lifter's `Bodyweight` and `USAW Number` between `clubName` and the previous-record columns, and `Weight Class` last. **Gather Historic Records** takes a historic weight class set (1998, 2018 or 2025) and downloads `historic-records-<year>.csv`: the best lift in every age group / weight class of that set, searched within the set's own dates. It has `startDate` and `endDate` first (the dates of the weight-class set each row was found in), then `ageGroup` through `clubName` and `Weight Class`. It has no previous-record columns, since it doesn't compare against current records.
+**Fetch Adaptive Record Updates** writes one table per adaptive category, each headed by the category's tab name, with the lifter's `Bodyweight` and `USAW Number` between `clubName` and the previous-record columns, and `Weight Class` last. **Gather Historic Records** takes a historic weight class set (1998, 2018, 2025 or 2026) and downloads `historic-records-<year>.csv`: the best lift in every age group / weight class of that set, searched within the set's own dates. It has `startDate` and `endDate` first (the dates of the weight-class set each row was found in), then `ageGroup` through `clubName` and `Weight Class`. It has no previous-record columns, since it doesn't compare against current records.
 
 ### Requirements
 

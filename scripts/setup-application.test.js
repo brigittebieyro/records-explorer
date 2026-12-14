@@ -86,7 +86,7 @@ test('the password hash is sha256 hex of password---display name', () => {
   );
 });
 
-test('every wsoDefaults entry has a name, id, matching state lists, and a USAW page', () => {
+test('every wsoDefaults entry has a name, id, matching state lists, a time zone, and a USAW page', () => {
   for (const wso of wsoDefaults) {
     assert.ok(wso.wsoName, JSON.stringify(wso));
     assert.ok(Number.isInteger(wso.id), wso.wsoName);
@@ -94,6 +94,10 @@ test('every wsoDefaults entry has a name, id, matching state lists, and a USAW p
     assert.equal(wso.stateIds.length, wso.stateNames.length, wso.wsoName);
     assert.ok(wso.stateIds.every(Number.isInteger), wso.wsoName);
     assert.equal(checks.webUrl(wso.wsoInfoUSAWUrl), undefined, wso.wsoName);
+    assert.doesNotThrow(
+      () => new Intl.DateTimeFormat('en-US', { timeZone: wso.recordTimeZone }),
+      `${wso.wsoName} recordTimeZone ${wso.recordTimeZone}`
+    );
     if (wso.wsoBoundary) {
       assert.ok(wso.wsoBoundary.north > wso.wsoBoundary.south, wso.wsoName);
       assert.ok(wso.wsoBoundary.east > wso.wsoBoundary.west, wso.wsoName);
@@ -123,6 +127,7 @@ test('wsoSettingsFrom writes region ids as strings and a boundary only when the 
   assert.equal(settings.wsoOfficialName, 'California North Central');
   assert.deepEqual(settings.wsoRegions, ['66']);
   assert.deepEqual(settings.wsoStateNames, ['California']);
+  assert.equal(settings.recordTimeZone, 'America/Los_Angeles');
   assert.equal(settings.wsoInfoUSAWUrl, norCal.wsoInfoUSAWUrl);
   assert.deepEqual(settings.wsoBoundary, norCal.wsoBoundary);
 

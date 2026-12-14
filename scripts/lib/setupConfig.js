@@ -98,6 +98,7 @@ function wsoSettingsFrom(entry) {
     wsoOfficialName: entry.wsoName,
     wsoRegions: entry.stateIds.map(String),
     wsoStateNames: [...entry.stateNames],
+    recordTimeZone: entry.recordTimeZone,
     wsoInfoUSAWUrl: entry.wsoInfoUSAWUrl,
   };
   if (entry.wsoBoundary) settings.wsoBoundary = { ...entry.wsoBoundary };

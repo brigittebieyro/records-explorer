@@ -8,7 +8,8 @@
     "stateIds": [
       62
     ],
-    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/alabama"
+    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/alabama",
+    "recordTimeZone": "America/Chicago"
   },
   {
     "wsoName": "California North Central",
@@ -20,6 +21,7 @@
       66
     ],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/california-north-central",
+    "recordTimeZone": "America/Los_Angeles",
     "wsoBoundary": {
       "north": 42.01,
       "south": 34.79,
@@ -37,6 +39,7 @@
       66
     ],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/california-south",
+    "recordTimeZone": "America/Los_Angeles",
     "wsoBoundary": {
       "north": 34.79,
       "south": 32.53,
@@ -55,7 +58,8 @@
       94,
       101
     ],
-    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/carolina"
+    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/carolina",
+    "recordTimeZone": "America/New_York"
   },
   {
     "wsoName": "DMV",
@@ -72,7 +76,8 @@
       270,
       69
     ],
-    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/dmv"
+    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/dmv",
+    "recordTimeZone": "America/New_York"
   },
   {
     "wsoName": "Florida",
@@ -83,7 +88,8 @@
     "stateIds": [
       70
     ],
-    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/florida"
+    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/florida",
+    "recordTimeZone": "America/New_York"
   },
   {
     "wsoName": "Georgia",
@@ -94,7 +100,8 @@
     "stateIds": [
       71
     ],
-    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/georgia"
+    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/georgia",
+    "recordTimeZone": "America/New_York"
   },
   {
     "wsoName": "Hawaii and International",
@@ -109,7 +116,8 @@
       271,
       272
     ],
-    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/hawaii-and-international"
+    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/hawaii-and-international",
+    "recordTimeZone": "Pacific/Honolulu"
   },
   {
     "wsoName": "Illinois",
@@ -120,7 +128,8 @@
     "stateIds": [
       74
     ],
-    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/illinois"
+    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/illinois",
+    "recordTimeZone": "America/Chicago"
   },
   {
     "wsoName": "Indiana",
@@ -131,7 +140,8 @@
     "stateIds": [
       75
     ],
-    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/indiana"
+    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/indiana",
+    "recordTimeZone": "America/Indiana/Indianapolis"
   },
   {
     "wsoName": "Iowa Nebraska",
@@ -144,7 +154,8 @@
       76,
       88
     ],
-    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/iowa-nebraska"
+    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/iowa-nebraska",
+    "recordTimeZone": "America/Chicago"
   },
   {
     "wsoName": "Michigan",
@@ -155,7 +166,8 @@
     "stateIds": [
       83
     ],
-    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/michigan"
+    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/michigan",
+    "recordTimeZone": "America/Detroit"
   },
   {
     "wsoName": "Minnesota-Dakotas",
@@ -170,7 +182,8 @@
       95,
       102
     ],
-    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/minnesota-dakotas"
+    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/minnesota-dakotas",
+    "recordTimeZone": "America/Chicago"
   },
   {
     "wsoName": "Missouri Valley",
@@ -183,7 +196,8 @@
       86,
       77
     ],
-    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/missouri-valley"
+    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/missouri-valley",
+    "recordTimeZone": "America/Chicago"
   },
   {
     "wsoName": "Mountain North",
@@ -200,7 +214,8 @@
       73,
       67
     ],
-    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/mountain-north"
+    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/mountain-north",
+    "recordTimeZone": "America/Denver"
   },
   {
     "wsoName": "Mountain South",
@@ -217,7 +232,8 @@
       64,
       92
     ],
-    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/mountain-south"
+    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/mountain-south",
+    "recordTimeZone": "America/Phoenix"
   },
   {
     "wsoName": "New England",
@@ -238,7 +254,8 @@
       68,
       100
     ],
-    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/new-england"
+    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/new-england",
+    "recordTimeZone": "America/New_York"
   },
   {
     "wsoName": "New Jersey",
@@ -249,7 +266,8 @@
     "stateIds": [
       91
     ],
-    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/new-jersey"
+    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/new-jersey",
+    "recordTimeZone": "America/New_York"
   },
   {
     "wsoName": "New York",
@@ -260,7 +278,8 @@
     "stateIds": [
       93
     ],
-    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/new-york"
+    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/new-york",
+    "recordTimeZone": "America/New_York"
   },
   {
     "wsoName": "Ohio",
@@ -271,7 +290,8 @@
     "stateIds": [
       96
     ],
-    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/ohio"
+    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/ohio",
+    "recordTimeZone": "America/New_York"
   },
   {
     "wsoName": "Pacific Northwest",
@@ -286,7 +306,8 @@
       98,
       63
     ],
-    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/pacific-northwest"
+    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/pacific-northwest",
+    "recordTimeZone": "America/Los_Angeles"
   },
   {
     "wsoName": "Pennsylvania-West Virginia",
@@ -299,7 +320,8 @@
       99,
       109
     ],
-    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/pennsylvania-west-virginia"
+    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/pennsylvania-west-virginia",
+    "recordTimeZone": "America/New_York"
   },
   {
     "wsoName": "Southern",
@@ -314,7 +336,8 @@
       85,
       79
     ],
-    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/southern"
+    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/southern",
+    "recordTimeZone": "America/Chicago"
   },
   {
     "wsoName": "Tennessee-Kentucky",
@@ -327,7 +350,8 @@
       103,
       78
     ],
-    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/tennessee-kentucky"
+    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/tennessee-kentucky",
+    "recordTimeZone": "America/Chicago"
   },
   {
     "wsoName": "Texas-Oklahoma",
@@ -340,7 +364,8 @@
       104,
       97
     ],
-    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/texas-oklahoma"
+    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/texas-oklahoma",
+    "recordTimeZone": "America/Chicago"
   },
   {
     "wsoName": "Wisconsin",
@@ -351,6 +376,7 @@
     "stateIds": [
       110
     ],
-    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/wisconsin"
+    "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/wisconsin",
+    "recordTimeZone": "America/Chicago"
   }
 ]

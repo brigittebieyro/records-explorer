@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 
 /**
- * Interactive first-time setup: asks for each required setting one at a time, the records
- * spreadsheet, and whether to track adaptive records, and writes src/Data/wsoConfig.json.
+ * Interactive first-time setup: asks which WSO you represent (filled in from
+ * src/Data/wsoDefaults.json), each remaining required setting one at a time, the records
+ * spreadsheet, whether to track adaptive records (and if so, each category's tab), and writes src/Data/wsoConfig.json.
  *
  * The config file is written only at the very end; quitting early makes no changes.
  *
@@ -14,17 +15,21 @@ const path = require('path');
 const { createPrompter, promptHidden } = require('./lib/prompts');
 const { displayNameOf, hashPassword } = require('./lib/password');
 const {
+  ADAPTIVE_CATEGORIES,
+  adaptiveCategoryTabsFrom,
   buildConfig,
   checks,
   isoDateOneYearAgo,
-  parseList,
+  wsoSettingsFrom,
 } = require('./lib/setupConfig');
 
 const projectRoot = path.join(__dirname, '..');
 const configPath = path.join(projectRoot, 'src', 'Data', 'wsoConfig.json');
+const wsoDefaults = require(path.join(projectRoot, 'src', 'Data', 'wsoDefaults.json'));
 const relative = (file) => path.relative(process.cwd(), file) || file;
 
 const DEFAULT_STANDARD_KEY = 'STANDARD';
+const DEFAULT_ALL_TIME_START_YEAR = '1998';
 
 let prompter;
 
@@ -45,36 +50,32 @@ async function askRequiredValues() {
   console.log(
     'Each question has an example. CONFIG_README.md explains every setting in more detail.\n'
   );
-  const answers = {};
-  answers.wsoId = Number(
-    await prompter.ask(
-      "Your WSO's id number in Sport80, the system behind the USAW rankings (for example 21)",
-      { validate: checks.integer }
-    )
+  const chosen = await prompter.askChoice(
+    'Which USAW WSO do you represent?',
+    wsoDefaults.map((wso) => wso.wsoName)
   );
-  answers.wsoOfficialName = await prompter.ask(
-    "Your WSO's name, spelled exactly as Sport80 spells it (for example California North Central)",
-    { validate: checks.required }
-  );
-  answers.wsoRegions = parseList(
-    await prompter.ask(
-      "Your state's Sport80 region id, or several separated by commas (for example 66)",
-      { validate: checks.list }
-    )
-  );
-  answers.wsoStateNames = parseList(
-    await prompter.ask(
-      'Your state, or several separated by commas, written out in full (for example California)',
-      { validate: checks.list }
-    )
-  );
+  const answers = wsoSettingsFrom(wsoDefaults[chosen]);
+  // No defaultValue, so the question ends with the sentence below instead of a [1998] suffix.
+  const allTimeStartYear =
+    (await prompter.ask(
+      'What year should all-time records begin? ' +
+      `Just press enter to keep the default start date in ${DEFAULT_ALL_TIME_START_YEAR}.`,
+      { validate: (value) => (value === '' ? undefined : checks.year(value)) }
+    )) || DEFAULT_ALL_TIME_START_YEAR;
+  answers.allTimeStartDate = `${allTimeStartYear}-01-01`;
   answers.includeClubNameOnCertificate = await prompter.askYesNo(
     "Print the record holder's club on certificates?"
   );
-  answers.wsoInfoUSAWUrl = await prompter.ask(
-    "Your WSO's page on the USA Weightlifting website (starts with https://)",
-    { validate: checks.webUrl }
+  const localScheduleUrl = await prompter.ask(
+    "Is there a meet schedule or signup page you'd like to link to? (Just press enter to skip)",
+    { validate: checks.optionalWebUrl }
   );
+  if (localScheduleUrl) answers.localScheduleUrl = localScheduleUrl;
+  const localHomeUrl = await prompter.ask(
+    "Is there an official WSO website you'd like to link to? (Just press enter to skip)",
+    { validate: checks.optionalWebUrl }
+  );
+  if (localHomeUrl) answers.localHomeUrl = localHomeUrl;
   answers.maintainerName = await prompter.ask(
     'The name of the person to contact about the site (shown publicly)',
     { validate: checks.required }
@@ -98,16 +99,31 @@ async function askRecordsSpreadsheet() {
     'The name of the tab with your current records, as shown at the bottom of the spreadsheet',
     { validate: checks.required }
   );
-  const standardKey = await prompter.ask(
-    'The text in the lifter column that marks a record standard nobody has reached yet',
-    { defaultValue: DEFAULT_STANDARD_KEY, validate: checks.required }
-  );
+  // No defaultValue, so the question ends with the sentence below instead of a [STANDARD] suffix.
+  const standardKey =
+    (await prompter.ask(
+      'The text in the lifter column that marks a record standard nobody has reached yet. ' +
+      `Just press enter to accept the default "${DEFAULT_STANDARD_KEY}".`
+    )) || DEFAULT_STANDARD_KEY;
   return { sheetId, sheetName, standardKey };
 }
 
 async function askTrackAdaptiveRecords() {
   heading('Adaptive records');
   return prompter.askYesNo('Do you want to track adaptive records?');
+}
+
+/** @returns {Promise<object | undefined>} adaptiveCategoryRecordsSheetNames, or undefined for none */
+async function askAdaptiveCategoryTabs() {
+  console.log(
+    '\nFor each adaptive category, the name of the tab in your records spreadsheet that holds ' +
+    "its records. Leave it blank if you don't track that category.\n"
+  );
+  const tabNames = {};
+  for (const category of ADAPTIVE_CATEGORIES) {
+    tabNames[category] = await prompter.ask(`The ${category} adaptive records tab`);
+  }
+  return adaptiveCategoryTabsFrom(tabNames);
 }
 
 async function askPassword(displayName) {
@@ -174,6 +190,10 @@ async function main() {
   });
 
   const trackAdaptiveRecords = await askTrackAdaptiveRecords();
+  if (trackAdaptiveRecords) {
+    const categoryTabs = await askAdaptiveCategoryTabs();
+    if (categoryTabs) required.adaptiveCategoryRecordsSheetNames = categoryTabs;
+  }
 
   prompter.close();
   // The config the setup writes has no wsoDisplayName, so the hash uses wsoOfficialName.

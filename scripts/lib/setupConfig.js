@@ -23,9 +23,12 @@ const CONFIG_KEY_ORDER = [
   'adaptiveLiftersListSheetName',
   'adaptiveOptInFormUrl',
   'showAdaptiveRecordsInMenu',
+  'localScheduleUrl',
+  'localHomeUrl',
   'wsoInfoUSAWUrl',
   'maintainerEmail',
   'maintainerName',
+  'wsoBoundary',
   'scriptsPassword',
 ];
 
@@ -58,6 +61,7 @@ function parseList(input) {
 // Each check returns an error message, or undefined when the answer has the right shape.
 const checks = {
   required: (value) => (value === '' ? 'This one is required.' : undefined),
+  year: (value) => (/^\d{4}$/.test(value) ? undefined : 'Please enter a four-digit year, like 1998.'),
   integer: (value) => (/^\d+$/.test(value) ? undefined : 'Please enter a whole number, like 21.'),
   list: (value) =>
     parseList(value).length > 0 ? undefined : 'Please enter at least one, separated by commas.',
@@ -87,6 +91,38 @@ function isoDateOneYearAgo(today = new Date()) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
+/** The adaptiveCategoryRecordsSheetNames keys, in configSchema order. */
+const ADAPTIVE_CATEGORIES = ['physical', 'hearing', 'vision', 'cognitive'];
+
+/**
+ * adaptiveCategoryRecordsSheetNames from a tab name per category. Blank names are left out, and
+ * with no names at all the result is undefined, so the config leaves the field out.
+ */
+function adaptiveCategoryTabsFrom(tabNames) {
+  const entries = ADAPTIVE_CATEGORIES.map((category) => [
+    category,
+    String(tabNames[category] ?? '').trim(),
+  ]).filter(([, name]) => name !== '');
+  return entries.length > 0 ? Object.fromEntries(entries) : undefined;
+}
+
+/**
+ * The config settings that come from one src/Data/wsoDefaults.json entry. Region ids are written
+ * as strings, as configSchema expects. wsoBoundary is included only when the entry has one.
+ */
+function wsoSettingsFrom(entry) {
+  const settings = {
+    wsoId: entry.id,
+    wsoOfficialName: entry.wsoName,
+    wsoRegions: entry.stateIds.map(String),
+    wsoStateNames: [...entry.stateNames],
+    recordTimeZone: entry.recordTimeZone,
+    wsoInfoUSAWUrl: entry.wsoInfoUSAWUrl,
+  };
+  if (entry.wsoBoundary) settings.wsoBoundary = { ...entry.wsoBoundary };
+  return settings;
+}
+
 /**
  * The config file's contents: the required fields, in schema order, plus
  * showAdaptiveRecordsInMenu when `trackAdaptiveRecords` is true.
@@ -111,4 +147,7 @@ module.exports = {
   checks,
   buildConfig,
   isoDateOneYearAgo,
+  wsoSettingsFrom,
+  ADAPTIVE_CATEGORIES,
+  adaptiveCategoryTabsFrom,
 };

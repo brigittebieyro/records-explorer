@@ -36,6 +36,7 @@ describe('HistoricRecordsForm', () => {
       '1998',
       '2018',
       '2025',
+      '2026',
     ]);
     expect(goButton()).toBeDisabled();
   });

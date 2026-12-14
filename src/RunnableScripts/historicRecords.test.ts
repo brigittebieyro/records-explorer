@@ -120,7 +120,7 @@ describe('historicRecords', () => {
   });
 
   test('offers each historic set by year and names the file after it', () => {
-    expect(Object.keys(historicWeightClassSets)).toEqual(['1998', '2018', '2025']);
+    expect(Object.keys(historicWeightClassSets)).toEqual(['1998', '2018', '2025', '2026']);
     expect(historicRecordsFileName('2018')).toBe('historic-records-2018.csv');
   });
 

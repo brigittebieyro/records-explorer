@@ -17,6 +17,9 @@ test('answer checks look at shape only', () => {
   assert.equal(checks.sheetId('1ZAs27jQCPYTVgLuQ-feBHSO-BgGjGCewUs0djG23pXQ'), undefined);
   assert.ok(checks.sheetId('https://docs.google.com/spreadsheets/d/abc/edit'));
   assert.ok(checks.sheetId(''));
+  assert.equal(checks.year('1998'), undefined);
+  assert.ok(checks.year('98'));
+  assert.ok(checks.year(''));
   assert.equal(checks.integer('21'), undefined);
   assert.ok(checks.integer('21.5'));
   assert.equal(checks.isoDate('1998-01-01'), undefined);
@@ -168,4 +171,15 @@ test('adaptive category tabs, when given, are written after standardKey', () => 
   assert.ok(
     keys.indexOf('adaptiveCategoryRecordsSheetNames') < keys.indexOf('showAdaptiveRecordsInMenu')
   );
+});
+
+test('allTimeStartDate, when given, is written in schema order after recordTimeZone', () => {
+  const config = buildConfig({
+    ...required,
+    recordTimeZone: 'America/Chicago',
+    allTimeStartDate: '2005-01-01',
+  });
+  const keys = Object.keys(config);
+  assert.ok(keys.indexOf('recordTimeZone') < keys.indexOf('allTimeStartDate'));
+  assert.ok(keys.indexOf('allTimeStartDate') < keys.indexOf('includeClubNameOnCertificate'));
 });

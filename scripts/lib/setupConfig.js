@@ -59,6 +59,7 @@ function parseList(input) {
 // Each check returns an error message, or undefined when the answer has the right shape.
 const checks = {
   required: (value) => (value === '' ? 'This one is required.' : undefined),
+  year: (value) => (/^\d{4}$/.test(value) ? undefined : 'Please enter a four-digit year, like 1998.'),
   integer: (value) => (/^\d+$/.test(value) ? undefined : 'Please enter a whole number, like 21.'),
   list: (value) =>
     parseList(value).length > 0 ? undefined : 'Please enter at least one, separated by commas.',

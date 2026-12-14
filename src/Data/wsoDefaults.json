@@ -2,24 +2,16 @@
   {
     "wsoName": "Alabama",
     "id": 25,
-    "stateNames": [
-      "Alabama"
-    ],
-    "stateIds": [
-      62
-    ],
+    "stateNames": ["Alabama"],
+    "stateIds": [62],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/alabama",
     "recordTimeZone": "America/Chicago"
   },
   {
     "wsoName": "California North Central",
     "id": 21,
-    "stateNames": [
-      "California"
-    ],
-    "stateIds": [
-      66
-    ],
+    "stateNames": ["California"],
+    "stateIds": [66],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/california-north-central",
     "recordTimeZone": "America/Los_Angeles",
     "wsoBoundary": {
@@ -32,12 +24,8 @@
   {
     "wsoName": "California South",
     "id": 9,
-    "stateNames": [
-      "California"
-    ],
-    "stateIds": [
-      66
-    ],
+    "stateNames": ["California"],
+    "stateIds": [66],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/california-south",
     "recordTimeZone": "America/Los_Angeles",
     "wsoBoundary": {
@@ -50,188 +38,104 @@
   {
     "wsoName": "Carolina",
     "id": 18,
-    "stateNames": [
-      "North Carolina",
-      "South Carolina"
-    ],
-    "stateIds": [
-      94,
-      101
-    ],
+    "stateNames": ["North Carolina", "South Carolina"],
+    "stateIds": [94, 101],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/carolina",
     "recordTimeZone": "America/New_York"
   },
   {
     "wsoName": "DMV",
     "id": 4,
-    "stateNames": [
-      "Virginia",
-      "Maryland",
-      "District of Columbia",
-      "Delaware"
-    ],
-    "stateIds": [
-      107,
-      81,
-      270,
-      69
-    ],
+    "stateNames": ["Virginia", "Maryland", "District of Columbia", "Delaware"],
+    "stateIds": [107, 81, 270, 69],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/dmv",
     "recordTimeZone": "America/New_York"
   },
   {
     "wsoName": "Florida",
     "id": 22,
-    "stateNames": [
-      "Florida"
-    ],
-    "stateIds": [
-      70
-    ],
+    "stateNames": ["Florida"],
+    "stateIds": [70],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/florida",
     "recordTimeZone": "America/New_York"
   },
   {
     "wsoName": "Georgia",
     "id": 1,
-    "stateNames": [
-      "Georgia"
-    ],
-    "stateIds": [
-      71
-    ],
+    "stateNames": ["Georgia"],
+    "stateIds": [71],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/georgia",
     "recordTimeZone": "America/New_York"
   },
   {
     "wsoName": "Hawaii and International",
     "id": 17,
-    "stateNames": [
-      "Hawaii",
-      "Armed Forces Europe",
-      "Armed Forces Pacific"
-    ],
-    "stateIds": [
-      72,
-      271,
-      272
-    ],
+    "stateNames": ["Hawaii", "Armed Forces Europe", "Armed Forces Pacific"],
+    "stateIds": [72, 271, 272],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/hawaii-and-international",
     "recordTimeZone": "Pacific/Honolulu"
   },
   {
     "wsoName": "Illinois",
     "id": 19,
-    "stateNames": [
-      "Illinois"
-    ],
-    "stateIds": [
-      74
-    ],
+    "stateNames": ["Illinois"],
+    "stateIds": [74],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/illinois",
     "recordTimeZone": "America/Chicago"
   },
   {
     "wsoName": "Indiana",
     "id": 24,
-    "stateNames": [
-      "Indiana"
-    ],
-    "stateIds": [
-      75
-    ],
+    "stateNames": ["Indiana"],
+    "stateIds": [75],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/indiana",
     "recordTimeZone": "America/Indiana/Indianapolis"
   },
   {
     "wsoName": "Iowa Nebraska",
     "id": 26,
-    "stateNames": [
-      "Iowa",
-      "Nebraska"
-    ],
-    "stateIds": [
-      76,
-      88
-    ],
+    "stateNames": ["Iowa", "Nebraska"],
+    "stateIds": [76, 88],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/iowa-nebraska",
     "recordTimeZone": "America/Chicago"
   },
   {
     "wsoName": "Michigan",
     "id": 7,
-    "stateNames": [
-      "Michigan"
-    ],
-    "stateIds": [
-      83
-    ],
+    "stateNames": ["Michigan"],
+    "stateIds": [83],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/michigan",
     "recordTimeZone": "America/Detroit"
   },
   {
     "wsoName": "Minnesota-Dakotas",
     "id": 3,
-    "stateNames": [
-      "Minnesota",
-      "North Dakota",
-      "South Dakota"
-    ],
-    "stateIds": [
-      84,
-      95,
-      102
-    ],
+    "stateNames": ["Minnesota", "North Dakota", "South Dakota"],
+    "stateIds": [84, 95, 102],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/minnesota-dakotas",
     "recordTimeZone": "America/Chicago"
   },
   {
     "wsoName": "Missouri Valley",
     "id": 20,
-    "stateNames": [
-      "Missouri",
-      "Kansas"
-    ],
-    "stateIds": [
-      86,
-      77
-    ],
+    "stateNames": ["Missouri", "Kansas"],
+    "stateIds": [86, 77],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/missouri-valley",
     "recordTimeZone": "America/Chicago"
   },
   {
     "wsoName": "Mountain North",
     "id": 6,
-    "stateNames": [
-      "Montana",
-      "Wyoming",
-      "Idaho",
-      "Colorado"
-    ],
-    "stateIds": [
-      87,
-      111,
-      73,
-      67
-    ],
+    "stateNames": ["Montana", "Wyoming", "Idaho", "Colorado"],
+    "stateIds": [87, 111, 73, 67],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/mountain-north",
     "recordTimeZone": "America/Denver"
   },
   {
     "wsoName": "Mountain South",
     "id": 8,
-    "stateNames": [
-      "Nevada",
-      "Utah",
-      "Arizona",
-      "New Mexico"
-    ],
-    "stateIds": [
-      89,
-      105,
-      64,
-      92
-    ],
+    "stateNames": ["Nevada", "Utah", "Arizona", "New Mexico"],
+    "stateIds": [89, 105, 64, 92],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/mountain-south",
     "recordTimeZone": "America/Phoenix"
   },
@@ -246,136 +150,79 @@
       "Connecticut",
       "Rhode Island"
     ],
-    "stateIds": [
-      80,
-      106,
-      90,
-      82,
-      68,
-      100
-    ],
+    "stateIds": [80, 106, 90, 82, 68, 100],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/new-england",
     "recordTimeZone": "America/New_York"
   },
   {
     "wsoName": "New Jersey",
     "id": 13,
-    "stateNames": [
-      "New Jersey"
-    ],
-    "stateIds": [
-      91
-    ],
+    "stateNames": ["New Jersey"],
+    "stateIds": [91],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/new-jersey",
     "recordTimeZone": "America/New_York"
   },
   {
     "wsoName": "New York",
     "id": 12,
-    "stateNames": [
-      "New York"
-    ],
-    "stateIds": [
-      93
-    ],
+    "stateNames": ["New York"],
+    "stateIds": [93],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/new-york",
     "recordTimeZone": "America/New_York"
   },
   {
     "wsoName": "Ohio",
     "id": 16,
-    "stateNames": [
-      "Ohio"
-    ],
-    "stateIds": [
-      96
-    ],
+    "stateNames": ["Ohio"],
+    "stateIds": [96],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/ohio",
     "recordTimeZone": "America/New_York"
   },
   {
     "wsoName": "Pacific Northwest",
     "id": 2,
-    "stateNames": [
-      "Washington",
-      "Oregon",
-      "Alaska"
-    ],
-    "stateIds": [
-      108,
-      98,
-      63
-    ],
+    "stateNames": ["Washington", "Oregon", "Alaska"],
+    "stateIds": [108, 98, 63],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/pacific-northwest",
     "recordTimeZone": "America/Los_Angeles"
   },
   {
     "wsoName": "Pennsylvania-West Virginia",
     "id": 11,
-    "stateNames": [
-      "Pennsylvania",
-      "West Virginia"
-    ],
-    "stateIds": [
-      99,
-      109
-    ],
+    "stateNames": ["Pennsylvania", "West Virginia"],
+    "stateIds": [99, 109],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/pennsylvania-west-virginia",
     "recordTimeZone": "America/New_York"
   },
   {
     "wsoName": "Southern",
     "id": 23,
-    "stateNames": [
-      "Arkansas",
-      "Mississippi",
-      "Louisiana"
-    ],
-    "stateIds": [
-      65,
-      85,
-      79
-    ],
+    "stateNames": ["Arkansas", "Mississippi", "Louisiana"],
+    "stateIds": [65, 85, 79],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/southern",
     "recordTimeZone": "America/Chicago"
   },
   {
     "wsoName": "Tennessee-Kentucky",
     "id": 10,
-    "stateNames": [
-      "Tennessee",
-      "Kentucky"
-    ],
-    "stateIds": [
-      103,
-      78
-    ],
+    "stateNames": ["Tennessee", "Kentucky"],
+    "stateIds": [103, 78],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/tennessee-kentucky",
     "recordTimeZone": "America/Chicago"
   },
   {
     "wsoName": "Texas-Oklahoma",
     "id": 15,
-    "stateNames": [
-      "Texas",
-      "Oklahoma"
-    ],
-    "stateIds": [
-      104,
-      97
-    ],
+    "stateNames": ["Texas", "Oklahoma"],
+    "stateIds": [104, 97],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/texas-oklahoma",
     "recordTimeZone": "America/Chicago"
   },
   {
     "wsoName": "Wisconsin",
     "id": 14,
-    "stateNames": [
-      "Wisconsin"
-    ],
-    "stateIds": [
-      110
-    ],
+    "stateNames": ["Wisconsin"],
+    "stateIds": [110],
     "wsoInfoUSAWUrl": "https://www.usaweightlifting.org/club-wso/wso-information/wisconsin",
     "recordTimeZone": "America/Chicago"
   }

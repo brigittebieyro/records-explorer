@@ -29,6 +29,7 @@ const wsoDefaults = require(path.join(projectRoot, 'src', 'Data', 'wsoDefaults.j
 const relative = (file) => path.relative(process.cwd(), file) || file;
 
 const DEFAULT_STANDARD_KEY = 'STANDARD';
+const DEFAULT_ALL_TIME_START_YEAR = '1998';
 
 let prompter;
 
@@ -54,6 +55,14 @@ async function askRequiredValues() {
     wsoDefaults.map((wso) => wso.wsoName)
   );
   const answers = wsoSettingsFrom(wsoDefaults[chosen]);
+  // No defaultValue, so the question ends with the sentence below instead of a [1998] suffix.
+  const allTimeStartYear =
+    (await prompter.ask(
+      'What year should all-time records begin? ' +
+      `Just press enter to keep the default start date in ${DEFAULT_ALL_TIME_START_YEAR}.`,
+      { validate: (value) => (value === '' ? undefined : checks.year(value)) }
+    )) || DEFAULT_ALL_TIME_START_YEAR;
+  answers.allTimeStartDate = `${allTimeStartYear}-01-01`;
   answers.includeClubNameOnCertificate = await prompter.askYesNo(
     "Print the record holder's club on certificates?"
   );
@@ -80,10 +89,12 @@ async function askRecordsSpreadsheet() {
     'The name of the tab with your current records, as shown at the bottom of the spreadsheet',
     { validate: checks.required }
   );
-  const standardKey = await prompter.ask(
-    'The text in the lifter column that marks a record standard nobody has reached yet',
-    { defaultValue: DEFAULT_STANDARD_KEY, validate: checks.required }
-  );
+  // No defaultValue, so the question ends with the sentence below instead of a [STANDARD] suffix.
+  const standardKey =
+    (await prompter.ask(
+      'The text in the lifter column that marks a record standard nobody has reached yet. ' +
+      `Just press enter to accept the default "${DEFAULT_STANDARD_KEY}".`
+    )) || DEFAULT_STANDARD_KEY;
   return { sheetId, sheetName, standardKey };
 }
 

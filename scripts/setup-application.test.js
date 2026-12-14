@@ -183,3 +183,18 @@ test('allTimeStartDate, when given, is written in schema order after recordTimeZ
   assert.ok(keys.indexOf('recordTimeZone') < keys.indexOf('allTimeStartDate'));
   assert.ok(keys.indexOf('allTimeStartDate') < keys.indexOf('includeClubNameOnCertificate'));
 });
+
+test('local links, when given, are written after showAdaptiveRecordsInMenu and before wsoInfoUSAWUrl', () => {
+  const config = buildConfig(
+    {
+      ...required,
+      localScheduleUrl: 'https://example.org/meets',
+      localHomeUrl: 'https://example.org',
+    },
+    { trackAdaptiveRecords: true }
+  );
+  const keys = Object.keys(config);
+  assert.ok(keys.indexOf('showAdaptiveRecordsInMenu') < keys.indexOf('localScheduleUrl'));
+  assert.ok(keys.indexOf('localScheduleUrl') < keys.indexOf('localHomeUrl'));
+  assert.ok(keys.indexOf('localHomeUrl') < keys.indexOf('wsoInfoUSAWUrl'));
+});

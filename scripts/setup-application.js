@@ -66,6 +66,16 @@ async function askRequiredValues() {
   answers.includeClubNameOnCertificate = await prompter.askYesNo(
     "Print the record holder's club on certificates?"
   );
+  const localScheduleUrl = await prompter.ask(
+    "Is there a meet schedule or signup page you'd like to link to? (Just press enter to skip)",
+    { validate: checks.optionalWebUrl }
+  );
+  if (localScheduleUrl) answers.localScheduleUrl = localScheduleUrl;
+  const localHomeUrl = await prompter.ask(
+    "Is there an official WSO website you'd like to link to? (Just press enter to skip)",
+    { validate: checks.optionalWebUrl }
+  );
+  if (localHomeUrl) answers.localHomeUrl = localHomeUrl;
   answers.maintainerName = await prompter.ask(
     'The name of the person to contact about the site (shown publicly)',
     { validate: checks.required }

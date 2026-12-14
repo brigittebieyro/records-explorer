@@ -23,6 +23,8 @@ const CONFIG_KEY_ORDER = [
   'adaptiveLiftersListSheetName',
   'adaptiveOptInFormUrl',
   'showAdaptiveRecordsInMenu',
+  'localScheduleUrl',
+  'localHomeUrl',
   'wsoInfoUSAWUrl',
   'maintainerEmail',
   'maintainerName',
